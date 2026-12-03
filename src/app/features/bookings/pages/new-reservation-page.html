@@ -40,7 +40,12 @@
   } @else if (context(); as room) {
     <section class="ui-card overflow-hidden">
       @if (room.photoUrl; as photo) {
-        <img [src]="photo" [alt]="room.unitName" class="aspect-[16/7] w-full object-cover" />
+        <img
+          [src]="photo"
+          [alt]="room.unitName"
+          decoding="async"
+          class="aspect-[16/7] w-full object-cover"
+        />
       }
       <div class="p-5">
         <p class="text-xs font-bold uppercase tracking-wide text-brand-700">

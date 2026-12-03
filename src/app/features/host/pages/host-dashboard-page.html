@@ -126,6 +126,8 @@
               <img
                 [src]="image"
                 [alt]="card.property.title ?? 'Propiedad'"
+                loading="lazy"
+                decoding="async"
                 class="h-full w-full object-cover"
               />
             } @else {

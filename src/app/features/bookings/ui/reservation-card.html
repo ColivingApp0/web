@@ -5,6 +5,8 @@
         <img
           [src]="photo"
           [alt]="reservation().unitName ?? 'Habitación'"
+          loading="lazy"
+          decoding="async"
           class="h-full w-full object-cover"
         />
       } @else {

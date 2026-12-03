@@ -11,7 +11,8 @@
       muted
       loop
       playsinline
-      preload="metadata"
+      preload="none"
+      poster="/hero-poster.avif"
       aria-hidden="true"
     >
       <source src="/universitarios.mp4" type="video/mp4" />
@@ -130,10 +131,12 @@
           <!-- Imagen decorativa secundaria: <img> plano porque en móvil el contenedor queda oculto
                (NgOptimizedImage fill avisa con altura cero cuando el contenedor es display:none). -->
           <img
-            src="/amigos-universidad.png"
+            src="/amigos-universidad.avif"
             alt=""
             loading="lazy"
             decoding="async"
+            width="1264"
+            height="843"
             class="h-full w-full object-cover"
           />
         </div>

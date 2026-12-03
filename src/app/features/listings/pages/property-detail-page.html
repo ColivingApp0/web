@@ -58,6 +58,8 @@
         <img
           [src]="photo"
           [alt]="'Fotografía de ' + (view.property.title ?? 'la propiedad')"
+          fetchpriority="high"
+          decoding="async"
           class="h-72 w-full object-cover md:h-[420px]"
         />
         @if (extraPhotos().length > 0) {
@@ -66,6 +68,8 @@
               <img
                 [src]="extra.url"
                 [alt]="'Fotografía adicional de ' + (view.property.title ?? 'la propiedad')"
+                loading="lazy"
+                decoding="async"
                 class="h-36 w-full object-cover md:h-[calc((420px-1rem)/2)]"
               />
             }
@@ -127,6 +131,7 @@
                         [src]="photo.url"
                         [alt]="room.name"
                         loading="lazy"
+                        decoding="async"
                         class="h-full w-full object-cover"
                       />
                     } @else {

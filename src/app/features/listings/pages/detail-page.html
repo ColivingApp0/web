@@ -97,6 +97,8 @@
           <img
             [src]="photo.url"
             [alt]="'Fotografía de ' + view.unit.name"
+            fetchpriority="high"
+            decoding="async"
             class="h-72 w-full object-cover sm:h-[420px]"
           />
         } @else {
@@ -124,7 +126,13 @@
               [attr.aria-pressed]="photoIndex() === index"
               (click)="selectPhoto(index)"
             >
-              <img [src]="photo.url" alt="" class="h-full w-full object-cover" />
+              <img
+                [src]="photo.url"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
             </button>
           }
         </div>
@@ -262,6 +270,8 @@
                 <img
                   [src]="photo.url"
                   [alt]="'Zona común de ' + (view.property.title ?? 'la propiedad')"
+                  loading="lazy"
+                  decoding="async"
                   class="h-24 w-full rounded-xl object-cover"
                 />
               }

@@ -75,6 +75,8 @@
           <img
             [src]="photo.url"
             [alt]="'Fotografía de ' + (view.property.title ?? 'la propiedad')"
+            loading="lazy"
+            decoding="async"
             class="aspect-[4/3] w-full object-cover"
           />
         }
@@ -146,7 +148,13 @@
             <li class="ui-card ui-card-hover overflow-hidden">
               <div class="relative aspect-[16/8] bg-brand-50">
                 @if (cover(room); as image) {
-                  <img [src]="image" [alt]="room.name" class="h-full w-full object-cover" />
+                  <img
+                    [src]="image"
+                    [alt]="room.name"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover"
+                  />
                 } @else {
                   <div class="grid h-full place-items-center text-brand-700">
                     <ui-icon name="image" size="xl" />
