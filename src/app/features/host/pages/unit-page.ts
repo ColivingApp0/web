@@ -124,7 +124,7 @@ export class HostUnitPage {
   }
 
   protected focusPhotoManager(): void {
-    const input = document.getElementById('photo-url');
+    const input = document.getElementById('photo-files');
     if (input instanceof HTMLInputElement) {
       input.scrollIntoView({ behavior: 'smooth', block: 'center' });
       input.focus();
@@ -135,6 +135,12 @@ export class HostUnitPage {
     const unit = this.unit();
     if (!unit) return;
     await this.runPhotoAction(() => this.api.addUnitPhoto(unit.id, url));
+  }
+
+  protected async uploadPhotos(files: File[]): Promise<void> {
+    const unit = this.unit();
+    if (!unit) return;
+    await this.runPhotoAction(() => this.api.uploadUnitPhotos(unit.id, files));
   }
 
   protected async deletePhoto(photoId: string): Promise<void> {
@@ -157,6 +163,7 @@ export class HostUnitPage {
       this.unitResource.reload();
     } catch (error) {
       this.photoError.set(toApiError(error).message);
+      this.unitResource.reload();
     } finally {
       this.photoBusy.set(false);
     }
