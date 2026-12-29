@@ -51,6 +51,24 @@ export class HostApi {
     );
   }
 
+  async uploadPropertyPhotos(propertyId: string, files: readonly File[]): Promise<HostProperty> {
+    // One request per image keeps every multipart body under the API's
+    // max-request-size (12 MB) and gives clear per-file errors.
+    let latest: HostProperty | null = null;
+    for (const file of files) {
+      const data = new FormData();
+      data.append('files', file, file.name);
+      latest = await firstValueFrom(
+        this.http.post<HostProperty>(
+          `${API_BASE}/host/properties/${propertyId}/photos/upload`,
+          data,
+        ),
+      );
+    }
+    if (!latest) throw new Error('Selecciona al menos una imagen.');
+    return latest;
+  }
+
   deletePropertyPhoto(propertyId: string, photoId: string): Promise<HostProperty> {
     return firstValueFrom(
       this.http.delete<HostProperty>(`${API_BASE}/host/properties/${propertyId}/photos/${photoId}`),
@@ -97,6 +115,19 @@ export class HostApi {
     return firstValueFrom(
       this.http.post<HostUnit>(`${API_BASE}/host/units/${unitId}/photos`, { url, position }),
     );
+  }
+
+  async uploadUnitPhotos(unitId: string, files: readonly File[]): Promise<HostUnit> {
+    let latest: HostUnit | null = null;
+    for (const file of files) {
+      const data = new FormData();
+      data.append('files', file, file.name);
+      latest = await firstValueFrom(
+        this.http.post<HostUnit>(`${API_BASE}/host/units/${unitId}/photos/upload`, data),
+      );
+    }
+    if (!latest) throw new Error('Selecciona al menos una imagen.');
+    return latest;
   }
 
   deleteUnitPhoto(unitId: string, photoId: string): Promise<HostUnit> {

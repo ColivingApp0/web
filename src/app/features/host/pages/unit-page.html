@@ -151,6 +151,7 @@
         [busy]="photoBusy()"
         [error]="photoError()"
         (add)="addPhoto($event)"
+        (upload)="uploadPhotos($event)"
         (remove)="deletePhoto($event)"
         (reorder)="reorderPhotos($event)"
       />

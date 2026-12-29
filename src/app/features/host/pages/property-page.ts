@@ -158,6 +158,12 @@ export class HostPropertyPage {
     await this.runPhotoAction(() => this.api.addPropertyPhoto(property.id, url));
   }
 
+  protected async uploadPhotos(files: File[]): Promise<void> {
+    const property = this.property();
+    if (!property) return;
+    await this.runPhotoAction(() => this.api.uploadPropertyPhotos(property.id, files));
+  }
+
   protected async deletePhoto(photoId: string): Promise<void> {
     const property = this.property();
     if (!property) return;
@@ -178,6 +184,7 @@ export class HostPropertyPage {
       this.detailResource.reload();
     } catch (error) {
       this.photoError.set(toApiError(error).message);
+      this.detailResource.reload();
     } finally {
       this.photoBusy.set(false);
     }
